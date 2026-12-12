@@ -51,3 +51,15 @@ jobs:
           path: viabarcazas-*.dump
           retention-days: 30
           if-no-files-found: error
+
+  keepalive:
+    # GitHub disables scheduled workflows after 60 days without repo activity.
+    # Re-enabling this workflow through the API resets that counter.
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Keep this scheduled workflow enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/supabase-backup.yml/enable"
